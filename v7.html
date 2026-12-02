@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131c">
+<title>StudySonic V7.1 — Audio Dictation</title><link rel="stylesheet" href="v7.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">S</span><span>Study<span class="accent">Sonic</span><small>VERSION 7.1</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button type="button" class="nav active" data-page="study">◉ <span>Study</span></button>
+  <button type="button" class="nav" data-page="library">▤ <span>My recordings</span><b id="recordingCount">0</b></button>
+  <button type="button" class="nav" data-page="mindmaps">⌘ <span>Mindmaps</span><b id="mindmapCount">0</b></button>
+  <div class="sidebar-mindmaps-quick" id="sidebarMindmapQuick" hidden><div class="sidebar-quick-heading">YOUR MINDMAPS</div><div id="sidebarMindmapItems"></div><button type="button" class="sidebar-quick-add" id="sidebarNewMindmap">＋ New mindmap</button></div>
+  <div class="spacer"></div><button type="button" class="nav" data-page="settings">⚙ <span>Settings</span></button>
+  <a class="back-hub" href="index.html">← All versions</a>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">YOUR PERSONAL AUDIO TRAINER</div><h1 id="pageTitle">Study session</h1></div><span class="version-pill">V7.1</span></header>
+<section class="page active" id="study">
+  <div class="hero"><div class="hero-copy"><div class="eyebrow">LISTEN · THINK · TYPE</div><h2>Train your <span class="main-text">memory.</span></h2><p>Record your own words, play them back, and test what you remember. Your voice becomes your study material.</p><div class="hero-actions"><button type="button" class="primary" id="createBtn">＋ Create a recording set</button><button type="button" class="secondary mindmap-hero-btn" id="createMindmapHero">✳ Create a mindmap</button></div></div><div class="hero-art"><div class="music">♫</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>YOUR VOICE · YOUR PACE</small></div></div>
+  <div class="section-title"><div class="eyebrow">GET STARTED</div><h2>Your study desk</h2></div>
+  <div class="cards">
+    <article class="feature"><div class="emoji">🎙</div><small>STEP 01</small><h3>Record your words</h3><p>Say each word or phrase out loud. Save a separate audio clip for every answer.</p><button type="button" class="link" id="createBtn2">Make a recording set →</button></article>
+    <article class="feature"><div class="emoji">🎧</div><small>STEP 02</small><h3>Listen and type</h3><p>Play a recording without seeing its answer, then type what you heard.</p><button type="button" class="link" id="libraryBtn">Open recordings →</button></article>
+    <article class="feature"><div class="emoji">⚡</div><small>YOUR LIBRARY</small><div class="stat" id="wordCount">0</div><h3>Recorded words</h3><p>Your audio is stored in this browser on this device.</p></article>
+  </div>
+  <div class="notice">ⓘ &nbsp; Microphone access is requested only when you press Record. Recordings stay in this browser using local storage (IndexedDB).</div>
+</section>
+<section class="page" id="library">
+  <div class="section-title row-title"><div><div class="eyebrow">YOUR COLLECTION</div><h2>My recordings</h2><p class="muted">Your saved audio study sets. You can share them as files.</p></div><div class="library-tools"><button type="button" class="secondary" id="importSetBtn">⇧ Import set</button><input id="importFile" type="file" accept=".json,application/json" hidden><button type="button" class="primary" id="newSetBtn">＋ New set</button></div></div>
+  <div id="setsList" class="sets-list"></div><div id="empty" class="empty"><div>♫</div><h3>No recordings yet</h3><p>Your first recording set will appear here.</p><button type="button" class="primary" id="emptyBtn">Create your first set</button></div>
+</section>
+<section class="page" id="settings">
+  <div class="section-title"><div class="eyebrow">MAKE IT YOURS</div><h2>Appearance settings</h2><p class="muted">Three independent colours. Change any of them.</p></div>
+  <div class="settings-grid"><div class="panel">
+    <div class="language-setting"><h3 id="languageHeading">🌐 Interface language</h3><p class="muted" id="languageDescription">Choose the language used throughout StudySonic.</p><select id="languageSelect" class="field"><option value="en">English</option><option value="nl">Nederlands</option><option value="fr">Français</option><option value="es">Español</option></select></div><hr>
+    <div class="color-setting"><div><h3>Main colour</h3><p>Dominant interface colour.</p></div><input type="color" id="mainColor"></div><div class="swatches" data-key="main"></div><label>Custom HEX</label><input class="hex" id="mainHex" maxlength="7">
+    <hr>
+    <div class="color-setting"><div><h3>Secondary colour</h3><p>Buttons, accents and highlights.</p></div><input type="color" id="secondaryColor"></div><div class="swatches" data-key="secondary"></div><label>Custom HEX</label><input class="hex" id="secondaryHex" maxlength="7">
+    <hr>
+    <div class="color-setting"><div><h3>Background colour</h3><p>The background behind the interface.</p></div><input type="color" id="backgroundColor"></div><div class="swatches" data-key="background"></div><label>Custom HEX</label><input class="hex" id="backgroundHex" maxlength="7">
+    <hr><div class="color-setting"><div><h3>Neon glow</h3><p>Glow around selected elements.</p></div><label class="switch"><input type="checkbox" id="glow"><span></span></label></div><button type="button" class="secondary" id="resetTheme">↺ Reset appearance</button>
+  </div><div class="panel preview"><div class="eyebrow">LIVE PREVIEW</div><div class="preview-card"><small>YOUR WORKSPACE</small><h3>Make it <b>yours.</b></h3><p>Your chosen colours update the whole app.</p><button type="button" class="primary">Preview button</button><div class="preview-line"></div></div><p class="muted tiny">Theme saves automatically on this device.</p></div></div>
+</section>
+<section class="page" id="builder">
+  <div class="section-title row-title"><div><div class="eyebrow">BUILD YOUR PRACTICE SET</div><h2>New recording set</h2><p class="muted">Type the answer, record yourself saying it, and add it.</p></div><div class="builder-head-actions"><button type="button" class="secondary" id="changeModeBtn">Change creation method</button><button type="button" class="secondary" id="backLibrary">← Back</button></div></div>
+  <div class="panel builder"><label>Set name</label><input id="setName" class="field" placeholder="e.g. French vocabulary — Chapter 3" maxlength="60">
+    <div class="panel bulk-panel">
+    <div class="row-title"><h3 id="bulkTitle">Create from a word list</h3><label class="inline-switch"><input type="checkbox" id="dedupeToggle" checked><span id="dedupeLabel">Remove duplicate words automatically</span></label></div>
+    <p class="muted" id="bulkDescription">Enter one word or phrase per line.</p>
+    <textarea id="bulkWords" class="field bulk-words" rows="5" placeholder="One word or phrase per line…"></textarea>
+    <div class="bulk-controls"><div class="mode-field"><label for="bulkWords" id="bulkModeLabel">Words for your set</label><p class="muted tiny" id="modeInstructions">Enter one word or phrase per line.</p><select id="bulkMode" class="field" hidden><option value="tts">Robot voice (text-to-speech)</option><option value="record">My own voice (record each word)</option></select></div><button type="button" class="secondary" id="addBulkBtn">Add word list to set</button></div>
+    <div class="tts-voice-controls" id="ttsVoiceControls">
+      <div class="mode-field"><label for="ttsLanguage" id="ttsLanguageLabel">Pronunciation language</label><select id="ttsLanguage" class="field"><option value="en-GB">English</option><option value="nl-NL">Nederlands</option><option value="fr-FR">Français</option><option value="es-ES">Español</option></select></div>
+      <div class="mode-field"><label for="ttsVoiceSelect" id="ttsVoiceLabel">Available voice</label><select id="ttsVoiceSelect" class="field"><option value="">Choose a voice</option></select></div>
+    </div>
+    <p class="muted tiny" id="ttsVoiceHint">Choose the language of the words, not the interface language. Only voices installed on this device appear.</p>
+    <p class="muted tiny" id="bulkHint">Text-to-speech uses your browser's available voices. Voice recording asks for microphone access.</p>
+  </div>
+  <div class="record-panel" id="ownVoicePanel"><div class="eyebrow">NEW AUDIO PROMPT</div><h3>Record a word or phrase</h3><label>Correct answer <span class="muted">(used to check your response)</span></label><input id="answer" class="field" placeholder="Type the word you are about to say…" maxlength="120">
+      <div class="recorder"><div id="recordStatus">● READY TO RECORD</div><button type="button" class="record" id="recordBtn">● Start recording</button><button type="button" class="secondary" id="stopBtn" disabled>Stop</button><span id="timer">00:00</span><audio id="preview" controls hidden></audio></div>
+      <div class="action-row"><span class="muted" id="clipStatus">Enter an answer, then record your voice.</span><button type="button" class="primary" id="addBtn" disabled>Add to set ＋</button></div>
+    </div>
+    <div class="row-title"><h3>Words in this set</h3><span class="pill" id="draftCount">0 WORDS</span></div><div id="drafts" class="drafts"><p class="muted">Your recordings will appear here.</p></div>
+    <div class="action-row save-row"><span class="muted">You can add more recordings later.</span><button type="button" class="primary" id="saveSet" disabled>Save recording set</button></div>
+  </div>
+</section>
+<section class="page" id="practice">
+  <div class="row-title"><button type="button" class="secondary" id="exitPractice">← Exit practice</button><span class="pill" id="progress">WORD 1 / 1</span></div>
+  <div class="practice-toggle-row">
+    <label class="inline-switch"><input type="checkbox" id="autoSpeakToggle"><span id="autoSpeakLabel">Hands-free playback</span></label>
+    <label class="inline-switch"><input type="checkbox" id="autoAdvanceToggle"><span id="autoAdvanceLabel">Auto-advance after typing (1.5 seconds)</span></label>
+    <span id="autoCountdown" class="muted" aria-live="polite"></span>
+  </div>
+  <div class="practice-card"><div class="eyebrow">LISTEN CAREFULLY</div><div class="listen-icon">♫</div><h2>What did you hear?</h2><p class="muted">Play the recording, then type the word or phrase.</p><button type="button" class="play" id="playBtn">▶ &nbsp; Play recording</button><audio id="practiceAudio" hidden></audio><label>YOUR ANSWER</label><input id="typed" class="field answer" placeholder="Type what you heard…" autocomplete="off"><button type="button" class="primary full" id="checkBtn">Check answer →</button><div id="feedback" aria-live="polite"></div><button type="button" class="link" id="nextBtn" hidden>Next word →</button></div>
+</section>
+
+
+<section class="page" id="mindmaps">
+  <div class="section-title row-title"><div><div class="eyebrow">YOUR VISUAL KNOWLEDGE SPACE</div><h2>Mindmaps</h2><p class="muted">Your saved mindmaps, each with a small preview.</p></div><button type="button" class="primary" id="newMindmapBtn">＋ New mindmap</button></div>
+  <div class="mindmap-grid" id="mindmapGrid"></div>
+  <div class="empty" id="mindmapEmpty"><div>✳</div><h3>No mindmaps yet</h3><p>Create your first mindmap and start connecting ideas.</p><button type="button" class="primary" id="emptyMindmapBtn">Create a mindmap</button></div>
+</section>
+<section class="page mindmap-editor-page" id="mindmapEditor">
+  <div class="mindmap-editor-top">
+    <div class="mindmap-editor-title"><button type="button" class="secondary" id="backMindmaps">← Mindmaps</button><input id="mindmapTitleInput" class="mindmap-title-input" maxlength="90" value="Untitled mindmap" aria-label="Mindmap title"><span class="save-indicator" id="mindmapSaveStatus">Saved locally</span></div>
+    <div class="mindmap-tools"><button type="button" class="secondary" id="addMainBranch">＋ Main branch</button><button type="button" class="secondary" id="editNodeBtn" disabled>Edit node</button><button type="button" class="secondary" id="fitMindmap">Fit</button><button type="button" class="secondary" id="zoomOut">−</button><button type="button" class="secondary" id="zoomIn">＋</button><button type="button" class="secondary" id="exportMindmapPDF">⇩ PDF</button><button type="button" class="primary" id="exportMindmap">⇩ PNG</button></div>
+  </div>
+  <div class="mindmap-workspace">
+    <div class="mindmap-canvas-wrap" id="mindmapCanvasWrap"><svg id="mindmapSvg" viewBox="0 0 2000 1300" role="img" aria-label="Mindmap canvas"><g id="mindmapViewport"></g></svg><div class="canvas-hint">Drag the canvas to pan · Use + / − to zoom · Select a node to edit</div></div>
+    <aside class="node-inspector" id="nodeInspector"><div class="inspector-empty"><span>✳</span><h3>Select a node</h3><p>Choose any topic on the canvas to edit it, add branches or attach notes.</p></div><div class="inspector-content" id="inspectorContent" hidden>
+      <div class="eyebrow">SELECTED NODE</div><h3 id="inspectorHeading">Edit node</h3><label for="nodeLabelInput">Topic</label><input class="field" id="nodeLabelInput" maxlength="100" placeholder="Enter a topic"><label for="nodeNotesInput">Notes <span class="muted">(optional)</span></label><textarea class="field" id="nodeNotesInput" rows="5" placeholder="Add extra information to this node…"></textarea><label for="nodeColorInput">Branch colour</label><input type="color" id="nodeColorInput" value="#69aee8"><div class="inspector-actions"><button type="button" class="primary" id="addChildNode">＋ Child branch</button><button type="button" class="secondary" id="addSiblingNode">＋ Sibling</button><button type="button" class="danger" id="deleteMindmapNode">Delete node</button></div>
+    </div></aside>
+  </div>
+</section>
+
+<section class="v3-changelog" id="v6Changelog">
+  <div class="eyebrow" id="changesEyebrow">VERSION NOTES</div>
+  <h2 id="changesTitle">What changed in V7.1</h2>
+  <ul>
+    <li id="change1">Choose Robot voice or My own voice before creating a set.</li>
+    <li id="change2">Each voice choice opens a dedicated creation workspace.</li>
+    <li id="change3">Auto-advance detects a correct typed answer and moves on after 1.5 seconds.</li>
+    <li id="change4">The next prompt is played automatically when auto-advance is enabled.</li>
+    <li id="change5">The answer field stays mounted and focused between questions to help keep the iPad keyboard open.</li>
+    <li id="change6">Hands-free playback remains a separate setting.</li>
+    <li id="change7" hidden>All new controls, popups and feedback are translated into English, Dutch, French and Spanish.</li>
+  </ul>
+</section>
+</main></div><div class="device-backdrop" id="deviceChoiceModal" role="dialog" aria-modal="true" aria-labelledby="deviceChoiceTitle">
+  <section class="device-modal">
+    <div class="eyebrow" id="deviceChoiceEyebrow">QUICK SETUP</div>
+    <h2 id="deviceChoiceTitle">Which device are you using?</h2>
+    <p class="muted" id="deviceChoiceDescription">Choose your device so StudySonic can adapt its layout.</p>
+    <div class="device-choice-grid">
+      <button type="button" class="device-choice" data-device-choice="iphone"><span class="device-symbol">▯</span><strong id="deviceIphoneLabel">iPhone</strong><small id="deviceIphoneDescription">Compact mobile layout</small></button>
+      <button type="button" class="device-choice" data-device-choice="ipad"><span class="device-symbol">▭</span><strong id="deviceIpadLabel">iPad / Tablet</strong><small id="deviceIpadDescription">Keep the current StudySonic layout</small></button>
+      <button type="button" class="device-choice device-choice-wide" data-device-choice="laptop"><span class="device-symbol">▱</span><strong id="deviceLaptopLabel">Laptop / Desktop</strong><small id="deviceLaptopDescription">Expanded desktop layout</small></button>
+    </div>
+  </section>
+</div>
+<div class="modal-backdrop" id="voiceChoiceModal" hidden>
+  <section class="voice-modal" role="dialog" aria-modal="true" aria-labelledby="voiceChoiceTitle">
+    <button class="modal-close" id="cancelVoiceChoice" type="button" aria-label="Close">×</button>
+    <div class="eyebrow" id="voiceChoiceEyebrow">NEW STUDY SET</div>
+    <h2 id="voiceChoiceTitle">How do you want to create your set?</h2>
+    <p class="muted" id="voiceChoiceDescription">Choose a voice method. Your choice opens the matching workspace.</p>
+    <div class="voice-choice-grid">
+      <button class="voice-choice" id="chooseTTS" type="button"><span class="choice-icon">🤖</span><strong id="chooseTtsTitle">Robot voice</strong><small id="chooseTtsDescription">Type or paste words. A robot voice reads them aloud.</small></button>
+      <button class="voice-choice" id="chooseOwnVoice" type="button"><span class="choice-icon">🎙️</span><strong id="chooseOwnTitle">My own voice</strong><small id="chooseOwnDescription">Record each word or phrase yourself.</small></button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div><script src="v7.js"></script>
+<script src="access-gate.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="plus-guard.js" data-version="V0.7"></script>
+</body></html>
