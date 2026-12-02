@@ -39,6 +39,7 @@
 
     if (!t) {
       const b = crypto.getRandomValues(new Uint8Array(32));
+
       t = Array.from(b, x =>
         x.toString(16).padStart(2, '0')
       ).join('');
@@ -75,10 +76,7 @@
       throw Error('This account is not authorized for StudySonic+.');
     }
 
-    if (
-      !p.is_active ||
-      (p.role !== 'admin' && p.role !== 'user')
-    ) {
+    if (!p.is_active || !['admin', 'user'].includes(p.role)) {
       throw Error('This account is not authorized for StudySonic+.');
     }
 
@@ -92,9 +90,7 @@
     if (reg.error) throw Error(reg.error.message);
 
     if (reg.data && reg.data.ok === false) {
-      throw Error(
-        reg.data.message || 'This device is not authorized.'
-      );
+      throw Error(reg.data.message || 'This device is not authorized.');
     }
 
     const b = await boundary();
@@ -134,7 +130,7 @@
         ? 'Open release (source warning) →'
         : 'Launch version →';
 
-      // FIXED: assign the destination and append all card elements.
+      // Corrected version-card construction:
       a.href = v.file;
       card.append(h, p, a);
       grid.append(card);
